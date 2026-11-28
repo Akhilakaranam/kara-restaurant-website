@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d15">
+
+  <title>KARA | The Art of Great Taste</title>
+  <meta name="description" content="Explore KARA's Indian restaurant menu, browse dishes by category, and order your favourites online.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="#home" class="brand">
+      <span class="brand-mark">K</span>
+      <span class="brand-name">KARA<small>THE ART OF GREAT TASTE</small></span>
+    </a>
+
+    <button id="mobileMenuButton" class="mobile-menu-button" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#menu">Our Menu</a>
+      <a href="#orders">My Orders</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit Us</a>
+      <a href="#cart" class="nav-cart">Cart <span id="cartCount">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="homePage">
+
+      <section class="hero-section" id="home">
+        <div class="hero-content">
+          <p class="eyebrow">A WARM WELCOME FROM OUR KITCHEN</p>
+
+          <h1>
+            Come hungry.<br>
+            <em>Leave happy.</em>
+          </h1>
+
+          <p class="hero-description">
+            Our kitchen brings together fresh ingredients, favourite Indian
+            flavours and dishes made for sharing.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="button button-gold">Explore Our Menu</a>
+            <a href="#visit" class="button button-outline">Visit KARA</a>
+          </div>
+
+          <div class="hero-note">
+            <span></span>
+            MADE WITH PASSION. SERVED WITH PRIDE.
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <a id="heroPopularDish" class="hero-dish-spotlight" href="#dish/chicken-dum-biryani"></a>
+        </div>
+
+        <div class="hero-decoration">K</div>
+      </section>
+
+      <!-- CATEGORY STRIP -->
+      <section class="home-category-section section-shell">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">EXPLORE OUR TASTE</p>
+            <h2>Find your <em>favourite.</em></h2>
+          </div>
+          <a href="#menu" class="text-link">View full menu ↗</a>
+        </div>
+
+        <div class="category-strip home-category-strip" id="homeCategories"></div>
+      </section>
+
+      <!-- SIGNATURE -->
+      <section class="signature-section section-shell">
+        <div class="signature-image">
+          <img src="images/dishes/9738983.jpg" alt="A plate of fragrant KARA biryani">
+        </div>
+
+        <div class="signature-copy">
+          <p class="eyebrow">A KARA SIGNATURE</p>
+          <h2>Flavour worth <em>remembering.</em></h2>
+          <p>
+            Every dish begins with carefully selected ingredients,
+            thoughtful preparation and a passion for exceptional taste.
+          </p>
+          <a href="#menu" class="button button-gold">Discover the Menu</a>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section class="visit-section section-shell" id="visit">
+        <div>
+          <p class="eyebrow">COME EXPERIENCE KARA</p>
+          <h2>Good food is better <em>together.</em></h2>
+          <p>We look forward to welcoming you.</p>
+        </div>
+
+        <div class="visit-details">
+          <div>
+            <span>LOCATION</span>
+            <p id="restaurantAddress">Restaurant address to be added</p>
+            <a id="restaurantMapLink" class="visit-action hidden" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+          </div>
+          <div>
+            <span>CONTACT</span>
+            <p id="restaurantPhone">Restaurant contact to be added</p>
+            <a id="restaurantCallLink" class="visit-action hidden">Call the restaurant ↗</a>
+          </div>
+          <div>
+            <span>OPENING HOURS</span>
+            <p id="restaurantHours">Hours to be confirmed</p>
+          </div>
+          <p id="restaurantPreviewNote" class="restaurant-preview-note hidden">
+            Owner preview: add the restaurant address, contact number and opening hours before publishing.
+          </p>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- MENU PAGE -->
+    <section class="page section-shell inner-page" id="menuPage">
+      <div class="page-intro">
+        <p class="eyebrow" id="categoryEyebrow">OUR MENU</p>
+        <h1>Discover the <em>flavours.</em></h1>
+        <p>Explore our selection and find something you love.</p>
+      </div>
+
+      <div class="category-strip menu-category-strip" id="menuCategories"></div>
+
+      <div class="menu-search">
+        <label for="menuSearch">Search all dishes</label>
+        <div class="menu-search-control">
+          <input
+            id="menuSearch"
+            type="search"
+            autocomplete="off"
+            placeholder="Try chicken biryani, fish fry, paneer..."
+          >
+          <button id="clearMenuSearch" class="menu-search-clear hidden" type="button">
+            Clear
+          </button>
+        </div>
+        <p>Search by dish name, description or menu category.</p>
+      </div>
+
+      <div class="menu-heading">
+        <div>
+          <p class="eyebrow">CURATED FOR YOU</p>
+          <h2 id="categoryTitle">Our Menu</h2>
+        </div>
+        <span id="dishCount">0 dishes</span>
+      </div>
+
+      <div class="dish-grid" id="dishGrid"></div>
+    </section>
+
+    <!-- DISH DETAIL PAGE -->
+    <section class="page section-shell inner-page" id="dishPage">
+      <button class="back-button" type="button" data-back="category">← Back to category</button>
+      <div id="dishDetail"></div>
+    </section>
+
+    <!-- CART PAGE -->
+    <section class="page section-shell inner-page" id="cartPage">
+      <div class="page-intro">
+        <p class="eyebrow">YOUR SELECTION</p>
+        <h1>Your <em>cart.</em></h1>
+        <p>Review your favourites before checkout.</p>
+      </div>
+      <div class="cart-container" id="cartContents"></div>
+    </section>
+
+    <!-- CHECKOUT PAGE -->
+    <section class="page section-shell inner-page" id="checkoutPage">
+      <div class="page-intro">
+        <p class="eyebrow">ALMOST THERE</p>
+        <h1>Complete your <em>order.</em></h1>
+      </div>
+
+      <div class="checkout-layout">
+        <form id="checkoutForm" class="form-card">
+          <h2>Your details</h2>
+
+          <label for="customerName">Full name *</label>
+          <input id="customerName" name="customer_name" type="text" required placeholder="Enter your full name">
+
+          <label for="customerPhone">Phone number *</label>
+          <input id="customerPhone" name="phone" type="tel" required placeholder="Enter your phone number">
+
+          <label for="customerEmail">Email address</label>
+          <input id="customerEmail" name="email" type="email" placeholder="Enter your email">
+
+          <label for="orderType">Order type *</label>
+          <select id="orderType" name="order_type" required>
+            <option value="">Select order type</option>
+            <option value="Pickup">Pickup</option>
+            <option value="Delivery">Delivery</option>
+            <option value="Dine-in">Dine-in</option>
+          </select>
+
+          <label for="paymentMethod">Payment method *</label>
+          <select id="paymentMethod" name="payment_method" required disabled>
+            <option value="">Choose an order type first</option>
+          </select>
+
+          <div id="addressField" class="form-field hidden">
+            <label for="deliveryAddress">Delivery address *</label>
+            <textarea id="deliveryAddress" name="delivery_address" rows="3" placeholder="Enter your complete address"></textarea>
+          </div>
+
+          <label for="orderNotes">Special instructions</label>
+          <textarea id="orderNotes" name="notes" rows="3" placeholder="Any special requests?"></textarea>
+
+          <button class="button button-gold button-full" type="submit">
+            Place My Order
+          </button>
+
+          <p class="form-note">
+            Demo preview: use sample details only. Orders are saved in this
+            browser; the restaurant is not notified and no payment is taken.
+          </p>
+        </form>
+
+        <aside class="checkout-summary form-card">
+          <h2>Order summary</h2>
+          <div id="checkoutSummary"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ORDER HISTORY PAGE -->
+    <section class="page section-shell inner-page" id="ordersPage">
+      <div class="page-intro">
+        <p class="eyebrow">YOUR KARA JOURNEY</p>
+        <h1>My <em>orders.</em></h1>
+        <p>Find your previous orders and check their progress.</p>
+      </div>
+
+      <div id="ordersList"></div>
+
+      <div class="tracking-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ORDER STATUS</p>
+            <h2>Track your <em>order.</em></h2>
+          </div>
+        </div>
+
+        <form id="trackForm" class="form-card tracking-form">
+          <label for="trackOrderId">Order number</label>
+          <input id="trackOrderId" name="order_id" type="text" required placeholder="Example: KARA-12345678">
+
+          <label for="trackPhone">Phone number used for the order</label>
+          <input id="trackPhone" name="phone" type="tel" required placeholder="Enter your phone number">
+
+          <button class="button button-gold" type="submit">Track Order</button>
+        </form>
+
+        <div id="trackingResult"></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS PAGE -->
+    <section class="page section-shell inner-page" id="reviewsPage">
+      <div class="page-intro">
+        <p class="eyebrow">YOUR EXPERIENCE MATTERS</p>
+        <h1>Words from our <em>guests.</em></h1>
+        <p>Share your KARA experience with us.</p>
+      </div>
+
+      <div class="reviews-layout">
+        <form id="reviewForm" class="form-card">
+          <h2>Write a review</h2>
+
+          <label for="reviewName">Your name *</label>
+          <input id="reviewName" name="name" type="text" required placeholder="Your name">
+
+          <label for="reviewRating">Your rating *</label>
+          <select id="reviewRating" name="rating" required>
+            <option value="">Select rating</option>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Fair</option>
+            <option value="1">★ - Poor</option>
+          </select>
+
+          <label for="reviewComment">Your experience *</label>
+          <textarea id="reviewComment" name="comment" rows="5" required placeholder="Tell us about your experience..."></textarea>
+
+          <button class="button button-gold button-full" type="submit">
+            Submit Review
+          </button>
+        </form>
+
+        <div class="reviews-list">
+          <p class="eyebrow">GUEST FEEDBACK</p>
+          <h2>Guest <em>stories.</em></h2>
+          <div id="reviewsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER CONFIRMATION PAGE -->
+    <section class="page section-shell inner-page" id="confirmationPage">
+      <div id="confirmationContent"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a href="#home" class="brand footer-brand">
+        <span class="brand-mark">K</span>
+        <span class="brand-name">KARA<small>THE ART OF GREAT TASTE</small></span>
+      </a>
+
+      <p>Thoughtfully prepared. Beautifully served.</p>
+
+      <a href="#menu" class="text-link">Explore the menu ↗</a>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KARA. All rights reserved.</span>
+      <span>THE ART OF GREAT TASTE</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- SCRIPTS: KEEP THIS ORDER -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
